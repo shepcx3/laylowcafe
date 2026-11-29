@@ -68,7 +68,7 @@
     } catch (e) {}
   </script>
   <script src="assets/js/intro.js?v=9" defer></script>
-  <script src="assets/js/main.js?v=10" defer></script>
+  <script src="assets/js/main.js?v=11" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -268,19 +268,9 @@
           </dl>
           <div class="btn-row">
             <a class="btn btn--olive" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lay+Low+Cafe+241+Princess+St+Kingston+ON" target="_blank" rel="noopener">Get directions</a>
-            <button class="btn btn--ghost" type="button" aria-expanded="false" aria-controls="message" data-message-toggle>Send us a message</button>
+            <!-- Opens the visitor's own email app; no form service needed. -->
+            <a class="btn btn--ghost" href="mailto:latenight@laylowcafe.ca?subject=Hello%20from%20laylowcafe.ca">Email us</a>
           </div>
-          <!-- Contact form. Messages go through Formspree, which emails them on.
-               Replace YOUR_FORM_ID with the ID from formspree.io (see README). -->
-          <form class="message" id="message" method="POST" action="https://formspree.io/f/YOUR_FORM_ID" data-contact-form>
-            <input type="hidden" name="_subject" value="New message from laylowcafe.ca">
-            <p class="hp"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
-            <label>Name <input name="name" autocomplete="name" required></label>
-            <label>Email <input type="email" name="email" autocomplete="email" required></label>
-            <label>Message <textarea name="message" rows="4" required></textarea></label>
-            <button class="btn btn--olive" type="submit">Send</button>
-            <p class="message-status" data-form-status role="status" aria-live="polite">We don't take reservations, just walk in.</p>
-          </form>
         </div>
         <div class="map">
           <iframe title="Map showing Lay Low Cafe at 241 Princess St, Kingston" src="https://www.google.com/maps?q=Lay+Low+Cafe,+241+Princess+St,+Kingston,+ON&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>

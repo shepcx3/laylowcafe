@@ -77,16 +77,9 @@ The Late Night events list is filled from a Google Sheet, so the cafe can add ev
 - Anyone with the published link can read the sheet, so keep private notes out of it.
 - If the sheet can't be loaded, the page falls back to the events written in the HTML.
 
-## Contact form (Formspree)
+## Contact
 
-GitHub Pages can't process forms, so the "Send us a message" form in the Visit section posts to [Formspree](https://formspree.io). The free plan covers 50 messages a month, and Formspree emails each one on.
-
-1. Sign up at formspree.io with the inbox that should receive messages: the same address the old GoDaddy form sent to.
-2. Create a form and copy its ID, the part after `/f/` in the endpoint.
-3. In `index.html`, replace `YOUR_FORM_ID` in the form's `action`.
-4. Send yourself a test message from the live site. The first submission asks you to confirm the form in Formspree.
-
-Until that's done, the form tells visitors to call or DM instead of failing silently.
+The Visit section's "Email us" button opens the visitor's own email app, addressed to latenight@laylowcafe.ca with a subject line filled in. There's no form service to set up or pay for. To change the address, edit that `mailto:` link in `index.html`.
 
 ## Hosting: GitHub Pages + laylowcafe.ca
 
