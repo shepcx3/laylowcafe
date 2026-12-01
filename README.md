@@ -41,7 +41,7 @@ python3 -m http.server 8080
 
 **Merch.** The home page's Merch card links to `merch/index.html`, the collection page, and its carousel is driven by `assets/js/merch.js`. The item in the middle shows its real photos on a studio backdrop. It sways gently while it faces you and turns around by itself every few seconds. Visitors can drag it to turn it, and a band of light and a floor shadow follow the turn. To add an item, copy one `<li class="merch-item">`, then run `tools/merch-photos.py` (see the top of that file) to make its `NAME-front.webp` and `NAME-back.webp` in `assets/img/merch/`. A real back photo looks best. Without one, the back is the front flipped with its print painted out.
 
-**Seasonal banner.** The fall drinks strip is the `fall-banner` block at the top of `index.html`. Edit the `<span>` items in **both** `<p>` lines, which must match because the second copy makes the scroll loop seamlessly. Delete the whole block to remove it.
+**Seasonal banner.** The drinks strip at the top is the `season-banner` block at the top of `index.html`. Edit the `<span>` items in **both** `<p>` lines, which must match because the second copy makes the scroll loop seamlessly. Delete the whole block to remove it.
 
 **Opening animation.** `assets/js/intro.js` plays once per browser tab on the cafe page, and never for visitors who have reduced motion turned on. A click, tap or key press skips it. Timings are in the `T` object at the top of that file. To switch it off, delete the small inline `<script>` that adds the `intro` class and the `intro.js` script tag from the `<head>` of `index.html`.
 
