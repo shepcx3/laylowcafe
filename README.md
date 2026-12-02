@@ -77,6 +77,12 @@ The Late Night events list is filled from a Google Sheet, so the cafe can add ev
 - Anyone with the published link can read the sheet, so keep private notes out of it.
 - If the sheet can't be loaded, the page says new events are on the way.
 
+## Security
+
+The site is static files on GitHub Pages: no logins, database or server code. Each page carries a Content-Security-Policy `<meta>` tag, so browsers only run the site's own scripts and only load from Google Fonts, Google Maps (home page) and the Google Sheet (Late Night page). If you add a new outside service (a gift card widget, say), add its address to that page's policy or the browser will block it. The opening animation's inline `<script>` in `index.html` is allowed by its hash (`sha256-…` in the policy): if you edit that script, recompute the hash, e.g. `python3 -c "import re,hashlib,base64;s=open('index.html').read();print(base64.b64encode(hashlib.sha256(re.search(r'<script>(.*?)</script>',s,re.S).group(1).encode()).digest()).decode())"`.
+
+The real risk is the accounts behind the site, so keep two-step verification on the GitHub account (`shepcx3`), the GoDaddy account that owns laylowcafe.ca, and the Google account that owns the events sheet.
+
 ## Contact
 
 The Visit section's "Email us" button opens the visitor's own email app, addressed to latenight@laylowcafe.ca with a subject line filled in. There's no form service to set up or pay for. To change the address, edit that `mailto:` link in `index.html`.
