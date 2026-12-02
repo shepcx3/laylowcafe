@@ -37,7 +37,7 @@ python3 -m http.server 8080
 2. The JSON-LD `openingHoursSpecification` near the top of `index.html`. Google reads this.
 3. The "When" line in the Visit section, plus the "7–4" sticker in the hero.
 
-**Events.** The cafe adds Late Night events in a Google Sheet, and the page reads it every time someone visits. See "Events sheet" below. Past events hide themselves the day after, and when none are left the page says new events are on the way. The events written into `late-night/index.html` are only a fallback for when the sheet isn't set up or can't be loaded.
+**Events.** The cafe adds Late Night events in a Google Sheet, and the page reads it every time someone visits. See "Events sheet" below. Past events hide themselves the day after, and when none are left the page says new events are on the way.
 
 **Merch.** The home page's Merch card links to `merch/index.html`, the collection page, and its carousel is driven by `assets/js/merch.js`. The item in the middle shows its real photos on a studio backdrop. It sways gently while it faces you and turns around by itself every few seconds. Visitors can drag it to turn it, and a band of light and a floor shadow follow the turn. To add an item, copy one `<li class="merch-item">`, then run `tools/merch-photos.py` (see the top of that file) to make its `NAME-front.webp` and `NAME-back.webp` in `assets/img/merch/`. A real back photo looks best. Without one, the back is the front flipped with its print painted out.
 
@@ -75,7 +75,7 @@ The Late Night events list is filled from a Google Sheet, so the cafe can add ev
 - Rows can be in any order. The site sorts them by date.
 - Old rows can stay in the sheet. They stop showing once the date has passed.
 - Anyone with the published link can read the sheet, so keep private notes out of it.
-- If the sheet can't be loaded, the page falls back to the events written in the HTML.
+- If the sheet can't be loaded, the page says new events are on the way.
 
 ## Contact
 

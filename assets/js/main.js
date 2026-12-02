@@ -99,10 +99,10 @@ if (eventList) {
     document.querySelector("[data-events-empty]").hidden = !!eventList.querySelector("[data-date]");
   };
 
-  hidePastEvents();
-
   const sheetUrl = (eventList.dataset.eventsSheet || "").trim();
+  if (!sheetUrl) hidePastEvents();
   if (sheetUrl) {
+    document.querySelector("[data-events-empty]").hidden = true; // no "on the way" flash while the sheet loads
     fetch(sheetUrl, { cache: "no-store" })
       .then((res) => {
         if (!res.ok) throw new Error(`Events sheet returned ${res.status}`);
@@ -121,7 +121,7 @@ if (eventList) {
         }
         hidePastEvents();
       })
-      .catch((err) => console.warn("Couldn't load the events sheet; showing the built-in list.", err));
+      .catch((err) => { console.warn("Couldn't load the events sheet.", err); hidePastEvents(); });
   }
 
   // Splits CSV text into rows of cells. Handles quoted cells with commas, quotes and line breaks.
