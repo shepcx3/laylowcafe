@@ -1,6 +1,6 @@
 # Lay Low Cafe website
 
-Website for Lay Low Cafe, 241 Princess St, Kingston, ON. Served at https://laylow.ca. The cafe's email stays on laylowcafe.ca.
+Website for Lay Low Cafe, 241 Princess St, Kingston, ON. Served at https://laylowcafe.ca.
 
 It's plain HTML, CSS and a little JavaScript. There's no build step and no framework, so any static host can serve the repo as it is.
 
@@ -81,15 +81,15 @@ The Late Night events list is filled from a Google Sheet, so the cafe can add ev
 
 The Visit section's "Email us" button opens the visitor's own email app, addressed to latenight@laylowcafe.ca with a subject line filled in. There's no form service to set up or pay for. To change the address, edit that `mailto:` link in `index.html`.
 
-## Hosting: GitHub Pages + laylow.ca
+## Hosting: GitHub Pages + laylowcafe.ca
 
 The site is deployed with GitHub Pages: Settings → Pages, deploy from a branch, branch root `/`. GitHub Pages can stay the permanent host. Websites + Marketing is a site builder and can't serve custom code. The domain stays registered at GoDaddy. Only the DNS records change so that they point at GitHub Pages.
 
 **Going live on the real domain** (best done after the cafe closes at 4pm):
 
-1. **Back up the current DNS.** In GoDaddy, go to My Products, then laylow.ca, then DNS, and screenshot every record. That screenshot is the rollback plan.
-2. **Verify the domain with GitHub.** In your GitHub account, go to Settings, then Pages, then Add a domain, and enter `laylow.ca`. GitHub gives you a `TXT` record. Add it in GoDaddy DNS and click Verify. This stops anyone else from pointing the domain at their own site.
-3. **Set the custom domain.** In the repo, go to Settings, then Pages, then Custom domain. Enter `laylow.ca` and save. GitHub commits a `CNAME` file. The github.io link starts redirecting to laylowcafe.ca, which shows the old site until step 5 finishes.
+1. **Back up the current DNS.** In GoDaddy, go to My Products, then laylowcafe.ca, then DNS, and screenshot every record. That screenshot is the rollback plan.
+2. **Verify the domain with GitHub.** In your GitHub account, go to Settings, then Pages, then Add a domain, and enter `laylowcafe.ca`. GitHub gives you a `TXT` record. Add it in GoDaddy DNS and click Verify. This stops anyone else from pointing the domain at their own site.
+3. **Set the custom domain.** In the repo, go to Settings, then Pages, then Custom domain. Enter `laylowcafe.ca` and save. GitHub commits a `CNAME` file. The github.io link starts redirecting to laylowcafe.ca, which shows the old site until step 5 finishes.
 4. **Disconnect Websites + Marketing.** In GoDaddy, open the Websites + Marketing site settings and disconnect or remove the domain, so GoDaddy stops managing its records. Also check that domain Forwarding is off.
 5. **Edit the DNS records in GoDaddy:**
    - `A` records for `@`: delete the existing ones and add four, pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`.
@@ -97,17 +97,16 @@ The site is deployed with GitHub Pages: Settings → Pages, deploy from a branch
    - `CNAME` for `www`: set it to `shepcx3.github.io`.
    - **Leave MX, TXT (SPF/DKIM/verification) and any email-related `CNAME` records exactly as they are.**
 6. **Turn on HTTPS.** Once Settings → Pages shows "DNS check successful", tick **Enforce HTTPS**. The certificate can take up to an hour. Until then the box may be greyed out.
-7. **Check the live site.** Open `https://laylow.ca`, `https://www.laylow.ca`, `https://laylow.ca/menu` and `https://laylow.ca/late-night/` on a phone using mobile data, plus a computer.
+7. **Check the live site.** Open `https://laylowcafe.ca`, `https://www.laylowcafe.ca`, `https://laylowcafe.ca/menu` and `https://laylowcafe.ca/late-night/` on a phone using mobile data, plus a computer.
 8. **Cancel the old plan.** After a few days of the new site running fine, cancel the Websites + Marketing plan. **Keep the domain registration** and any email plan.
 
 **Rollback:** if something goes wrong, put back the records from the step 1 screenshot and remove the custom domain in Settings → Pages.
 
 **After launch:**
-- In Google Search Console, verify the domain and submit `https://laylow.ca/sitemap.xml`.
-- In Google Business Profile, make sure the website, hours and menu link (`https://laylow.ca/#menu`) match the site.
+- In Google Search Console, verify the domain and submit `https://laylowcafe.ca/sitemap.xml`.
+- In Google Business Profile, make sure the website, hours and menu link (`https://laylowcafe.ca/#menu`) match the site.
 - Put the website link in the Instagram and TikTok bios.
 
 **Notes:**
-- laylowcafe.ca (the email domain) forwards to laylow.ca in GoDaddy. Leave its MX and email records alone.
-- The canonical and social-preview tags already point at `https://laylow.ca`, so search engines won't index the staging URL as the real site.
+- The canonical and social-preview tags already point at `https://laylowcafe.ca`, so search engines won't index the staging URL as the real site.
 - The repo must be public for GitHub Pages on a free GitHub plan.
