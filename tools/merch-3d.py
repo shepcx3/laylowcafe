@@ -302,9 +302,9 @@ def brim_material(slug, front_img, front_px):
     return mat
 
 
-def fabric_colour(px):
+def fabric_colour(px, tone=40, shade=0.95):
     """The garment's plain colour from a photo: a little darker than its middle tone, as the sides catch less light."""
-    return tuple(np.percentile(px[..., :3][px[..., 3] > 0.9], 40, axis=0) * 0.95) + (1.0,)
+    return tuple(np.percentile(px[..., :3][px[..., 3] > 0.9], tone, axis=0) * shade) + (1.0,)
 
 
 def material(slug, front_img, back_img, front_px, back_px, side_fade=(0.04, 0.18)):
@@ -345,7 +345,9 @@ def material(slug, front_img, back_img, front_px, back_px, side_fade=(0.04, 0.18
     both.data_type = "RGBA"
     L(pick.outputs["Result"], both.inputs["Factor"])
     L(side(front_img, "front", fabric), both.inputs["A"])
-    L(side(back_img, "back", fabric_colour(back_px)), both.inputs["B"])
+    # Gaps where a back photo doesn't reach are lit only by the studio lights, while the photo around
+    # them already has its own shadows, so they take a deeper shade to match.
+    L(side(back_img, "back", fabric_colour(back_px, tone=20, shade=0.85)), both.inputs["B"])
     # Where the two photos meet edge-on (the seam, or a cap's sides), fade to plain fabric.
     seam = N("ShaderNodeMath")
     seam.operation = "ABSOLUTE"
