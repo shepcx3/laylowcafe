@@ -457,8 +457,10 @@ def render(pivot, slug):
     out = os.path.join(OUT, slug)
     os.makedirs(out, exist_ok=True)
     for k in range(FRAMES):
-        pivot.rotation_euler = (0, 0, 2 * math.pi * k / FRAMES)  # counter-clockwise seen from above
         r.filepath = os.path.join(out, f"{k + 1:02d}.webp")
+        if os.path.exists(r.filepath) and not os.environ.get("MERCH_REDO"):
+            continue  # already rendered: lets an interrupted run pick up where it stopped
+        pivot.rotation_euler = (0, 0, 2 * math.pi * k / FRAMES)  # counter-clockwise seen from above
         bpy.ops.render.render(write_still=True)
         print(f"{slug}: {k + 1}/{FRAMES}", flush=True)
 
