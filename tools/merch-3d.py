@@ -262,7 +262,7 @@ def build_cap(slug, front_img, back_img, front_px, back_px, brim_at):
         sub.levels, sub.render_levels = 1, 2
         objs.append(ob)
     crown_ob, brim_ob = objs
-    crown_ob.data.materials.append(material(slug, front_img, back_img, front_px, side_fade=(0.15, 0.45)))
+    crown_ob.data.materials.append(material(slug, front_img, back_img, front_px, back_px, side_fade=(0.15, 0.45)))
     brim_ob.data.materials.append(brim_material(slug, front_img, front_px))
     brim_ob.parent = crown_ob
     return crown_ob
@@ -302,9 +302,13 @@ def brim_material(slug, front_img, front_px):
     return mat
 
 
-def material(slug, front_img, back_img, front_px, side_fade=(0.04, 0.18)):
-    m = front_px[..., 3] > 0.9
-    fabric = tuple(np.median(front_px[..., :3][m], axis=0) * 0.9) + (1.0,)  # a shade darker: the sides catch less light
+def fabric_colour(px):
+    """The garment's plain colour from a photo: a little darker than its middle tone, as the sides catch less light."""
+    return tuple(np.percentile(px[..., :3][px[..., 3] > 0.9], 40, axis=0) * 0.95) + (1.0,)
+
+
+def material(slug, front_img, back_img, front_px, back_px, side_fade=(0.04, 0.18)):
+    fabric = fabric_colour(front_px)
     mat = bpy.data.materials.new(f"{slug}-fabric")
     mat.use_nodes = True
     nt = mat.node_tree
@@ -316,7 +320,7 @@ def material(slug, front_img, back_img, front_px, side_fade=(0.04, 0.18)):
     if "Sheen Weight" in bsdf.inputs:
         bsdf.inputs["Sheen Weight"].default_value = 0.35
 
-    def side(img, uvname):
+    def side(img, uvname, plain):
         uv = N("ShaderNodeUVMap")
         uv.uv_map = uvname
         tex = N("ShaderNodeTexImage")
@@ -325,7 +329,7 @@ def material(slug, front_img, back_img, front_px, side_fade=(0.04, 0.18)):
         L(uv.outputs["UV"], tex.inputs["Vector"])
         mix = N("ShaderNodeMix")  # plain fabric where the photo has nothing
         mix.data_type = "RGBA"
-        mix.inputs["A"].default_value = fabric
+        mix.inputs["A"].default_value = plain  # each photo's own fabric colour where it has nothing
         L(tex.outputs["Alpha"], mix.inputs["Factor"])
         L(tex.outputs["Color"], mix.inputs["B"])
         return mix.outputs["Result"]
@@ -340,8 +344,8 @@ def material(slug, front_img, back_img, front_px, side_fade=(0.04, 0.18)):
     both = N("ShaderNodeMix")
     both.data_type = "RGBA"
     L(pick.outputs["Result"], both.inputs["Factor"])
-    L(side(front_img, "front"), both.inputs["A"])
-    L(side(back_img, "back"), both.inputs["B"])
+    L(side(front_img, "front", fabric), both.inputs["A"])
+    L(side(back_img, "back", fabric_colour(back_px)), both.inputs["B"])
     # Where the two photos meet edge-on (the seam, or a cap's sides), fade to plain fabric.
     seam = N("ShaderNodeMath")
     seam.operation = "ABSOLUTE"
@@ -479,7 +483,7 @@ def main(slug):
         if os.environ.get(f"MERCH_{k.upper()}"):
             cfg[k] = float(os.environ[f"MERCH_{k.upper()}"])
     inflate(ob, cfg["puff"], cfg["stiff"], cfg["slack"], cfg.get("bend", 0.6))
-    ob.data.materials.append(material(slug, front_img, back_img, front_px))
+    ob.data.materials.append(material(slug, front_img, back_img, front_px, back_px))
     render(stage(ob, slug), slug)
 
 
