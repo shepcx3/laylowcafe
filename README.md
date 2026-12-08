@@ -17,6 +17,7 @@ assets/js/intro.js      opening animation: disco ball morphs into the logo
 assets/img/             photos, logo, icons
 assets/img/merch/       merch photos: NAME-front.webp and NAME-back.webp for each item
 tools/merch-photos.py   makes the merch photos from cut-out product shots
+tools/blender-turntable.py   Blender script: renders a 3D garment model wearing the merch photos as a 72-picture turntable
 docs/events-sheet-template.csv   starter for the Google Sheet the events list reads
 .nojekyll               tells GitHub Pages to serve files as-is
 ```
