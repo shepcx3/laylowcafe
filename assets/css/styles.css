@@ -273,40 +273,26 @@ p { margin: 0 0 1em; }
 .js .merch-track { display: block; }
 .js .merch-item {
   position: absolute; top: 22px; left: 50%; width: calc(var(--mh) * 0.9); height: var(--mh); margin-left: calc(var(--mh) * -0.45);
-  perspective: 1600px;
   transform: translateX(calc(var(--o, 0) * 84%)) scale(calc(1 - var(--a, 0) * 0.34));
   opacity: calc(1 - var(--a, 0) * 0.5); z-index: calc(5 - var(--a, 0));
   transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s, visibility 0s 0.7s;
 }
 .js .merch-item.is-far { opacity: 0; visibility: hidden; pointer-events: none; }
 .js .merch-item.is-active { opacity: 1; visibility: visible; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s; }
-.js .merch-spin { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; touch-action: none; will-change: transform; }
+.js .merch-spin { position: relative; width: 100%; height: 100%; touch-action: none; }
 .js .merch-item:not(.is-active) .merch-spin { pointer-events: none; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
 .js .merch-item.is-active .merch-spin { cursor: grab; }
 .js .merch-item.is-active .merch-spin:active { cursor: grabbing; }
-/* One side of the item: its photo, a shade that deepens as it turns away, and a band of light that
-   sweeps across as it turns. Shade and light are masked to the item's own outline. */
-.js .merch-side { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.js .merch-side.is-back { transform: rotateY(180deg); }
-.js .merch-side .merch-face { display: block; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
-.js .merch-shade, .js .merch-sheen {
-  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
-  -webkit-mask: var(--mask) center / 100% 100% no-repeat; mask: var(--mask) center / 100% 100% no-repeat;
-}
-.js .merch-shade { background: #1f1c16; opacity: var(--shade, 0); }
-.js .merch-sheen { opacity: var(--sheen, 0); }
-.js .merch-sheen::before {
-  content: ""; position: absolute; inset: 0 -50%;
-  background: linear-gradient(100deg, transparent 38%, rgba(255, 255, 255, 0.5) 47%, rgba(255, 255, 255, 0.75) 50%, rgba(255, 255, 255, 0.5) 53%, transparent 62%);
-  transform: translateX(var(--sheen-x, 0));
-}
-.js .merch-item:not(.is-active) .merch-shade, .js .merch-item:not(.is-active) .merch-sheen { display: none; }
-/* Contact shadow on the floor: narrows as the item turns side-on, softens as it floats up. */
+/* The spin: the front photo shows until the item's turntable pictures load, then a canvas plays them. */
+.js .merch-spin .merch-front { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+.js .merch-spin .merch-back { display: none; }
+.merch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
+.js .merch-item.is-spin .merch-canvas { visibility: visible; }
+.js .merch-item.is-spin .merch-front, .js .merch-item.is-spin .merch-shadow { visibility: hidden; } /* the renders carry their own shadow */
+/* Contact shadow on the floor under the photo (the renders carry their own). */
 .js .merch-shadow {
   position: absolute; left: 50%; bottom: -10px; width: 64%; height: 36px; margin-left: -32%;
   background: radial-gradient(closest-side, rgba(31, 28, 22, 0.26), rgba(31, 28, 22, 0.1) 60%, transparent);
-  transform: scaleX(var(--shadow, 1)) scale(calc(1 - var(--lift, 0) * 0.012));
-  opacity: calc(0.55 + 0.45 * var(--shadow, 1));
 }
 .js .merch-name {
   position: absolute; left: 0; right: 0; bottom: -64px; font: 600 1.5rem/1.1 var(--font-display);

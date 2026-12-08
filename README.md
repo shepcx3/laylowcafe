@@ -15,9 +15,9 @@ assets/js/main.js       open-now badge, menu tabs, contact form, events from the
 assets/js/merch.js      the merch carousel (3D spin, swipe, arrows)
 assets/js/intro.js      opening animation: disco ball morphs into the logo
 assets/img/             photos, logo, icons
-assets/img/merch/       merch photos: NAME-front.webp and NAME-back.webp for each item
+assets/img/merch/       merch photos: NAME-front.webp and NAME-back.webp for each item; spin/NAME/ holds its 3D turntable
 tools/merch-photos.py   makes the merch photos from cut-out product shots
-tools/blender-turntable.py   Blender script: renders a 3D garment model wearing the merch photos as a 72-picture turntable
+tools/merch-3d.py       builds each merch item in 3D from its photos (Blender) and renders its turntable
 docs/events-sheet-template.csv   starter for the Google Sheet the events list reads
 .nojekyll               tells GitHub Pages to serve files as-is
 ```
@@ -40,7 +40,7 @@ python3 -m http.server 8080
 
 **Events.** The cafe adds Late Night events in a Google Sheet, and the page reads it every time someone visits. See "Events sheet" below. Past events hide themselves the day after, and when none are left the page says new events are on the way.
 
-**Merch.** The home page's Merch card links to `merch/index.html`, the collection page, and its carousel is driven by `assets/js/merch.js`. The item in the middle shows its real photos on a studio backdrop. It sways gently while it faces you and turns around by itself every few seconds. Visitors can drag it to turn it, and a band of light and a floor shadow follow the turn. To add an item, copy one `<li class="merch-item">`, then run `tools/merch-photos.py` (see the top of that file) to make its `NAME-front.webp` and `NAME-back.webp` in `assets/img/merch/`. A real back photo looks best. Without one, the back is the front flipped with its print painted out.
+**Merch.** The home page's Merch card links to `merch/index.html`, the collection page, and its carousel is driven by `assets/js/merch.js`. The item in the middle is a real 3D model rendered in Blender as 48 pictures around a full turn (`assets/img/merch/spin/NAME/01.webp` …). The page cross-fades between them, so the item spins smoothly by itself and visitors can drag it round. Until an item's pictures load, it shows its front photo. The models are built from the photos by `tools/merch-3d.py`: garments and totes are cut from the photo's outline and filled out with a cloth simulation, and caps are modelled as a crown and brim. Nothing to download and no licences. To add an item: make its photos with `tools/merch-photos.py`, add it to `ITEMS` in `tools/merch-3d.py`, run `python3 tools/merch-3d.py NAME` (Python with `pip install bpy`) or `blender -b -P tools/merch-3d.py -- NAME`, then copy one `<li class="merch-item">` in `merch/index.html` with `data-spin` pointing at its folder and `data-frames="48"`. Rendering takes about 15–30 minutes an item on a 4-core computer, and a few minutes on a Mac with Apple silicon.
 
 **Seasonal banner.** The drinks strip at the top is the `season-banner` block at the top of `index.html`. Edit the `<span>` items in **both** `<p>` lines, which must match because the second copy makes the scroll loop seamlessly. Delete the whole block to remove it.
 

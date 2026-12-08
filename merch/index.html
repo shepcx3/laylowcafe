@@ -22,9 +22,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,500..600,100,1;1,9..144,500..600,100,1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=14">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=15">
   <script src="../assets/js/main.js?v=12" defer></script>
-  <script src="../assets/js/merch.js?v=5" defer></script>
+  <script src="../assets/js/merch.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,68 +51,69 @@
           <p class="lede">Hoodies, tees, caps and totes. Give them a spin, then grab yours in the café.</p>
         </div>
 
-        <!-- Each item: copy one <li class="merch-item"> and add NAME-front.webp and NAME-back.webp to
-             assets/img/merch/ (make them with tools/merch-photos.py; see README, "Merch"). -->
+        <!-- Each item: copy one <li class="merch-item">, add NAME-front.webp and NAME-back.webp to assets/img/merch/
+             (tools/merch-photos.py), then render its 3D turntable into assets/img/merch/spin/NAME/ (tools/merch-3d.py;
+             see README, "Merch"). data-frames is how many turntable pictures there are. -->
         <div class="merch-stage-wrap">
           <div class="merch-carousel" data-merch aria-roledescription="carousel" aria-label="Lay Low merch">
             <ul class="merch-track">
-              <li class="merch-item" data-name="Rust Hoodie">
+              <li class="merch-item" data-name="Rust Hoodie" data-spin="../assets/img/merch/spin/hoodie/" data-frames="48">
                 <div class="merch-spin">
                   <img class="merch-face merch-front" src="../assets/img/merch/hoodie-front.webp" alt="Rust-orange pullover hoodie with a small white Lay Low logo on the chest" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                   <img class="merch-face merch-back" src="../assets/img/merch/hoodie-back.webp" alt="" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                 </div>
                 <p class="merch-name">Rust Hoodie</p>
               </li>
-              <li class="merch-item" data-name="Green Crewneck">
+              <li class="merch-item" data-name="Green Crewneck" data-spin="../assets/img/merch/spin/crewneck/" data-frames="48">
                 <div class="merch-spin">
                   <img class="merch-face merch-front" src="../assets/img/merch/crewneck-front.webp" alt="Olive green crewneck sweatshirt with a small white Lay Low logo" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                   <img class="merch-face merch-back" src="../assets/img/merch/crewneck-back.webp" alt="" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                 </div>
                 <p class="merch-name">Green Crewneck</p>
               </li>
-              <li class="merch-item" data-name="Sage Tee">
+              <li class="merch-item" data-name="Sage Tee" data-spin="../assets/img/merch/spin/tee-sage/" data-frames="48">
                 <div class="merch-spin">
                   <img class="merch-face merch-front" src="../assets/img/merch/tee-sage-front.webp" alt="Sage green t-shirt with a white Lay Low logo on the chest" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                   <img class="merch-face merch-back" src="../assets/img/merch/tee-sage-back.webp" alt="" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                 </div>
                 <p class="merch-name">Sage Tee</p>
               </li>
-              <li class="merch-item" data-name="Grey Tee">
+              <li class="merch-item" data-name="Grey Tee" data-spin="../assets/img/merch/spin/tee-grey/" data-frames="48">
                 <div class="merch-spin">
                   <img class="merch-face merch-front" src="../assets/img/merch/tee-grey-front.webp" alt="Grey t-shirt with a white Lay Low logo on the chest" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                   <img class="merch-face merch-back" src="../assets/img/merch/tee-grey-back.webp" alt="" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                 </div>
                 <p class="merch-name">Grey Tee</p>
               </li>
-              <li class="merch-item" data-name="Green Cap">
+              <li class="merch-item" data-name="Green Cap" data-spin="../assets/img/merch/spin/cap/" data-frames="48">
                 <div class="merch-spin">
                   <img class="merch-face merch-front" src="../assets/img/merch/cap-front.webp" alt="Dark green cap with Lay Low stitched on the front in white" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                   <img class="merch-face merch-back" src="../assets/img/merch/cap-back.webp" alt="" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                 </div>
                 <p class="merch-name">Green Cap</p>
               </li>
-              <li class="merch-item" data-name="Pink Script Cap">
+              <li class="merch-item" data-name="Pink Script Cap" data-spin="../assets/img/merch/spin/script-cap/" data-frames="48">
                 <div class="merch-spin">
                   <img class="merch-face merch-front" src="../assets/img/merch/script-cap-front.webp" alt="Pink cap with Lay Low stitched in green script on the front" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                   <img class="merch-face merch-back" src="../assets/img/merch/script-cap-back.webp" alt="" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                 </div>
                 <p class="merch-name">Pink Script Cap</p>
               </li>
-              <li class="merch-item" data-name="Black Disco Tote">
+              <li class="merch-item" data-name="Black Disco Tote" data-spin="../assets/img/merch/spin/tote-black/" data-frames="48">
                 <div class="merch-spin">
                   <img class="merch-face merch-front" src="../assets/img/merch/tote-black-front.webp" alt="Black tote bag with a white disco ball and Lay Low print" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                   <img class="merch-face merch-back" src="../assets/img/merch/tote-black-back.webp" alt="" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                 </div>
                 <p class="merch-name">Black Disco Tote</p>
               </li>
-              <li class="merch-item" data-name="Cream Tote">
+              <li class="merch-item" data-name="Cream Tote" data-spin="../assets/img/merch/spin/tote-cream/" data-frames="48">
                 <div class="merch-spin">
                   <img class="merch-face merch-front" src="../assets/img/merch/tote-cream-front.webp" alt="Cream tote bag printed I just wanna Lay Low in green" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                   <img class="merch-face merch-back" src="../assets/img/merch/tote-cream-back.webp" alt="" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                 </div>
                 <p class="merch-name">Cream Tote</p>
               </li>
-              <li class="merch-item" data-name="Green Tote">
+              <li class="merch-item" data-name="Green Tote" data-spin="../assets/img/merch/spin/tote-green/" data-frames="48">
                 <div class="merch-spin">
                   <img class="merch-face merch-front" src="../assets/img/merch/tote-green-front.webp" alt="Green tote bag printed Lay Low three times in white" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
                   <img class="merch-face merch-back" src="../assets/img/merch/tote-green-back.webp" alt="" width="900" height="1000" loading="lazy" decoding="async" draggable="false">
