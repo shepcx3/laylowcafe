@@ -45,7 +45,7 @@ python3 -m http.server 8080
 
 **Opening animation.** `assets/js/intro.js` plays once per browser tab on the cafe page, and never for visitors who have reduced motion turned on. A click, tap or key press skips it. Timings are in the `T` object at the top of that file. To switch it off, delete the small inline `<script>` that adds the `intro` class and the `intro.js` script tag from the `<head>` of `index.html`.
 
-**Gift cards.** The `#gift-cards` card in `index.html` has a disabled "coming soon" button. Once the cafe's payment system is known, swap it for a link to their gift card page.
+**Gift cards.** The Gift Cards card on the home page links to the cafe's Loopz gift card page (Loopz works with their Clover machine). To change it, edit that link in `index.html`.
 
 **Private events.** The `#private-events` section near the bottom of `index.html`. The Late Night page's "Book a private event" button links there.
 
@@ -85,7 +85,7 @@ The real risk is the accounts behind the site, so keep two-step verification on 
 
 ## Contact
 
-The Visit section's "Email us" button opens the visitor's own email app, addressed to latenight@laylowcafe.ca with a subject line filled in. There's no form service to set up or pay for. To change the address, edit that `mailto:` link in `index.html`.
+The Visit section's "Email us" button opens the visitor's own email app, addressed to erica@laylowcafe.ca with a subject line filled in. There's no form service to set up or pay for. To change the address, edit that `mailto:` link in `index.html`.
 
 ## Hosting: GitHub Pages + laylowcafe.ca
 
